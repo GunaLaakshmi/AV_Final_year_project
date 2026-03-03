@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Dataset | Vehicle IDS</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- DataTables -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+<style>
+*{
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    background: #ffe6b3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN CARD */
+.container{
+    width: 95%;
+    max-width: 1100px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+/* HEADER */
+.header{
+    background: #f4b400;
+    padding: 25px;
+    text-align: center;
+    color: #fff;
+}
+
+.header h2{
+    margin: 0;
+    font-weight: 600;
+}
+
+/* CONTENT */
+.content{
+    padding: 30px;
+}
+
+/* UPLOAD BOX */
+.upload-box{
+    border: 2px dashed #f4b400;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.upload-box input{
+    margin-top: 15px;
+}
+
+/* BUTTONS */
+button{
+    background: #222;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #000;
+}
+
+.logout{
+    background: #d9534f;
+    margin-left: 10px;
+}
+
+/* TABLE */
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dataTables_wrapper{
+    margin-top: 20px;
+}
+
+.dataTables_length select{
+    border-radius: 6px;
+}
+
+.dataTables_filter input{
+    border-radius: 6px;
+    padding: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Vehicle Intrusion Detection System</h2>
+        <p>Upload & Preview Test Dataset</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- UPLOAD -->
+        <div class="upload-box">
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <p><strong>Select CSV File</strong></p>
+                <input type="file" name="file" accept=".csv" required>
+                <br><br>
+                <button type="submit">Predict</button>
+                <a href="/logout">
+                    <button type="button" class="logout">Logout</button>
+                </a>
+            </form>
+        </div>
+
+        <!-- PREVIEW -->
+        {% if tables %}
+        <h4>Dataset Preview</h4>
+        <p>Showing uploaded CSV data</p>
+
+        <div class="table-responsive">
+            {{ tables | safe }}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<!-- DataTables -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    $('table').DataTable({
+        pageLength: 10,
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+        searching: true,
+        ordering: true
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Results | Vehicle IDS</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+<style>
+*{
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    background: #ffe6b3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN CONTAINER */
+.container{
+    width: 98%;
+    max-width: 1400px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+/* HEADER */
+.header{
+    background: #f4b400;
+    padding: 25px;
+    text-align: center;
+    color: #fff;
+}
+
+.header h2{
+    margin: 0;
+    font-weight: 600;
+}
+
+.header p{
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* CONTENT */
+.content{
+    padding: 30px;
+}
+
+h4{
+    margin-bottom: 5px;
+}
+
+/* COLOR LEGEND */
+.legend{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.legend div{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-weight: 500;
+}
+
+/* SUMMARY PANEL */
+.summary{
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+}
+
+.summary div{
+    text-align: center;
+    margin: 10px;
+}
+
+.summary div h3{
+    margin: 0;
+    color: #222;
+}
+
+.summary div p{
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* TABLE */
+.table-responsive{
+    width: 100%;
+    overflow-x: auto;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th{
+    background: #f4b400;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+table td{
+    padding: 10px;
+    text-align: center;
+    font-weight: 500;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+/* Color-coded prediction column */
+td.prediction {
+    font-weight: 600;
+    color: #fff;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+td.prediction.Dos{
+    background-color: #d9534f;
+}
+
+td.prediction.Gear{
+    background-color: #f0ad4e;
+}
+
+td.prediction.Normal{
+    background-color: #5cb85c;
+}
+
+/* BUTTONS */
+.actions{
+    margin-top: 30px;
+    text-align: center;
+}
+
+button{
+    padding: 12px 30px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-primary{
+    background: #222;
+    color: #fff;
+}
+
+.btn-primary:hover{
+    background: #000;
+}
+
+.btn-danger{
+    background: #d9534f;
+    color: #fff;
+    margin-left: 10px;
+}
+
+/* DataTables input styling */
+.dataTables_filter input,
+.dataTables_length select{
+    border-radius: 6px;
+    padding: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Prediction Results</h2>
+        <p>Vehicle Intrusion Detection System</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <h4>Predicted Dataset</h4>
+        <p>Detected intrusion types from uploaded dataset</p>
+
+        <!-- COLOR LEGEND -->
+        <div class="legend">
+            <div>
+                <div style="width:20px; height:20px; background-color:#d9534f; border-radius:4px;"></div>
+                <span>Dos (High Risk)</span>
+            </div>
+            <div>
+                <div style="width:20px; height:20px; background-color:#f0ad4e; border-radius:4px;"></div>
+                <span>Gear (Medium Risk)</span>
+            </div>
+            <div>
+                <div style="width:20px; height:20px; background-color:#5cb85c; border-radius:4px;"></div>
+                <span>Normal (Safe)</span>
+            </div>
+        </div>
+
+        <!-- SUMMARY PANEL -->
+        <div class="summary">
+            <div>
+                <h3>{{ total_packets }}</h3>
+                <p>Total Packets</p>
+            </div>
+            <div>
+                <h3>{{ total_intrusions }}</h3>
+                <p>Total Intrusions</p>
+            </div>
+            {% for attack, count in attack_counts.items() %}
+            <div>
+                <h3>{{ attack }}: {{ count }}</h3>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+            {{ tables | safe }}
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+            <a href="/upload">
+                <button class="btn-primary">Upload Another File</button>
+            </a>
+            <a href="/logout">
+                <button class="btn-danger">Logout</button>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    $('table').DataTable({
+        scrollX: true,
+        autoWidth: false,
+        pageLength: 10,
+        lengthMenu: [5, 10, 25, 50, 100]
+    });
+
+    $('td.prediction').each(function(){
+        let text = $(this).text().trim();
+        $(this).addClass(text);
+    });
+});
+</script>
+
+</body>
+</html>

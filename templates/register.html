@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Vehicle IDS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffe6b3;
+}
+.container{
+    width:420px;
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+p{
+    text-align:center;
+    font-size:14px;
+    color:#777;
+    margin-bottom:25px;
+}
+label{
+    font-weight:500;
+    font-size:14px;
+}
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0 20px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#f4b400;
+    border:none;
+    border-radius:6px;
+    font-weight:600;
+    cursor:pointer;
+}
+button:hover{
+    background:#e0a800;
+}
+.login-link{
+    text-align:center;
+    margin-top:15px;
+}
+.login-link a{
+    color:#f4b400;
+    text-decoration:none;
+    font-weight:500;
+}
+.error{
+    color:red;
+    margin-top:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>REGISTER</h2>
+    <p>Create your Vehicle IDS account</p>
+
+    <form method="POST" action="/register">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="login-link">
+        Already have an account? <a href="/">Login</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <p class="error">{{ messages[0] }}</p>
+    {% endif %}
+    {% endwith %}
+</div>
+
+</body>
+</html>
